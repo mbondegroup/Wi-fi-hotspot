@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wi-Fi Hotspot — Lipa & Unganisha</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-soft: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --border: #334155;
+      --warn: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #0b1120 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 22px;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 16px 0 8px;
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 8px;
+    }
+
+    .plan {
+      background: var(--card-soft);
+      border: 2px solid transparent;
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .plan.active {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.14);
+    }
+
+    .plan-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .plan-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .plan-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: #34d399;
+    }
+
+    .methods {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .method {
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .method.active {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+    }
+
+    .pay-box {
+      margin-top: 14px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .pay-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pay-number {
+      font-size: 20px;
+      font-weight: 800;
+      color: #34d399;
+      letter-spacing: 0.04em;
+    }
+
+    .copy-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .steps {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.55;
+      padding-left: 18px;
+    }
+
+    .field {
+      margin-top: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-wa {
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #052e16;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .voucher-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .voucher-row input {
+      flex: 1;
+      text-transform: uppercase;
+    }
+
+    .btn-voucher {
+      padding: 0 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--warn);
+      color: #1f1300;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .status {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .status.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .status.info {
+      display: block;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+    }
+
+    .footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="badge">Wi-Fi ya Kasi</div>
+      <h1>Lipa &amp; Unganisha Sasa</h1>
+      <p class="subtitle">Chagua kifurushi, lipa kwa simu, kisha weka vocha yako</p>
+    </header>
+
+    <div class="section-title">1. Chagua Kifurushi</div>
+    <div class="plans" id="plans">
+      <button type="button" class="plan active" data-name="Saa 12" data-price="500">
+        <div class="plan-name">Saa 12</div>
+        <div class="plan-meta">Nusu siku</div>
+        <div class="plan-price">Tsh 500</div>
+      </button>
+      <button type="button" class="plan" data-name="Wiki 1" data-price="3500">
+        <div class="plan-name">Wiki 1</div>
+        <div class="plan-meta">Siku 7</div>
+        <div class="plan-price">Tsh 3,500</div>
+      </button>
+      <button type="button" class="plan" data-name="Mwezi 1" data-price="15000">
+        <div class="plan-name">Mwezi 1</div>
+        <div class="plan-meta">Siku 30</div>
+        <div class="plan-price">Tsh 15,000</div>
+      </button>
+    </div>
+
+    <div class="section-title">2. Mtandao wa Malipo</div>
+    <div class="methods" id="methods">
+      <button type="button" class="method active" data-method="M-Pesa">M-Pesa</button>
+      <button type="button" class="method" data-method="Mix by Yas">Mix by Yas</button>
+      <button type="button" class="method" data-method="Airtel Money">Airtel Money</button>
+      <button type="button" class="method" data-method="Halopesa">Halopesa</button>
+    </div>
+
+    <section class="pay-box">
+      <div class="pay-row">
+        <div>
+          <div style="font-size:11px;color:#94a3b8;">Tuma <strong id="selectedAmount" style="color:#fff;">Tsh 500</strong> kwenda:</div>
+          <div class="pay-number">0717089209</div>
+        </div>
+        <button type="button" class="copy-btn" id="copyBtn">Nakili Namba</button>
+      </div>
+      <ol class="steps">
+        <li>Fungua <strong id="selectedMethodText">M-Pesa</strong> na utume <strong id="selectedAmountStep">Tsh 500</strong> kwenda <strong>0717089209</strong>.</li>
+        <li>Andika namba yako hapa chini kisha bonyeza <strong>Tuma Uthibitisho WhatsApp</strong>.</li>
+        <li>Utapewa <strong>vocha</strong> yako, iweke kwenye kisanduku cha chini.</li>
+      </ol>
+
+      <div class="field">
+        <label for="customerPhone">Namba Yako ya Simu (Uliyolípia)</label>
+        <input id="customerPhone" type="tel" inputmode="numeric" placeholder="07XXXXXXXX au 06XXXXXXXX" />
+      </div>
+
+      <a id="waBtn" class="btn-wa" href="#" target="_blank" rel="noopener">
+        Tuma Uthibitisho WhatsApp
+      </a>
+    </section>
+
+    <div class="divider">3. TAYARI UNA VOCHA?</div>
+
+    <form id="voucherForm" class="voucher-row">
+      <input id="voucherCode" type="text" placeholder="Weka namba ya vocha" required />
+      <button type="submit" class="btn-voucher">Unganisha</button>
+    </form>
+
+    <div id="statusBox" class="status" role="status"></div>
+
+    <footer class="footer">
+      Msaada / Vocha haijafika: <strong>0717089209</strong><br />
+      Tafadhali hifadhi SMS ya muamala wako kwa uhakiki.
+    </footer>
+  </main>
+
+  <script>
+    const MERCHANT_PHONE = "0717089209";
+    const WA_PHONE = "255717089209";
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const hotspotLoginLink = urlParams.get("link-login-only") || "";
+
+    let selectedPlan = { name: "Saa 12", price: 500 };
+    let selectedMethod = "M-Pesa";
+
+    const selectedAmount = document.getElementById("selectedAmount");
+    const selectedAmountStep = document.getElementById("selectedAmountStep");
+    const selectedMethodText = document.getElementById("selectedMethodText");
+    const customerPhone = document.getElementById("customerPhone");
+    const waBtn = document.getElementById("waBtn");
+    const statusBox = document.getElementById("statusBox");
+
+    function showStatus(type, msg) {
+      statusBox.className = `status ${type}`;
+      statusBox.innerHTML = msg;
+    }
+
+    function updateUI() {
+      const priceText = `Tsh ${Number(selectedPlan.price).toLocaleString()}`;
+      selectedAmount.textContent = priceText;
+      selectedAmountStep.textContent = priceText;
+      selectedMethodText.textContent = selectedMethod;
+
+      const phone = customerPhone.value.trim() || "-";
+      const msg = `Habari, nimelipa Wi-Fi kwenda ${MERCHANT_PHONE}.\nKifurushi: ${selectedPlan.name}\nKiasi: ${priceText}\nMtandao: ${selectedMethod}\nNamba yangu: ${phone}\nNaomba vocha yangu.`;
+      waBtn.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.querySelectorAll(".plan").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".plan").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedPlan = { name: btn.dataset.name, price: Number(btn.dataset.price) };
+        updateUI();
+      });
+    });
+
+    document.querySelectorAll(".method").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".method").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedMethod = btn.dataset.method;
+        updateUI();
+      });
+    });
+
+    customerPhone.addEventListener("input", updateUI);
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(MERCHANT_PHONE);
+        showStatus("ok", `Namba <strong>${MERCHANT_PHONE}</strong> imenakiliwa.`);
+      } catch (_) {
+        showStatus("info", `Namba ya malipo ni <strong>${MERCHANT_PHONE}</strong>.`);
+      }
+    });
+
+    document.getElementById("voucherForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = document.getElementById("voucherCode").value.trim().toUpperCase();
+
+      if (hotspotLoginLink) {
+        window.location.href = `${hotspotLoginLink}?username=${encodeURIComponent(code)}&password=${encodeURIComponent(code)}`;
+      } else {
+        showStatus(
+          "ok",
+          `Vocha <strong>${code}</strong> imepokelewa. Kama ukurasa huu haujaunganishwa na router bado, itume kwa msimamizi (<strong>${MERCHANT_PHONE}</strong>) ili akufungulie.`
+        );
+      }
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
